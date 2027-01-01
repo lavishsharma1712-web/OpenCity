@@ -53,20 +53,9 @@ jobs:
           path: desktop/dist/OpenCity.exe
           if-no-files-found: error
 
-      # Manual runs also publish the .exe as a GitHub Release asset and push
-      # 40 MB chunks of it to the branch, so the file can be fetched through
-      # plain git in environments where Actions artifact downloads are blocked.
-      - name: Publish GitHub Release with OpenCity.exe
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG="windows-exe-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" desktop/dist/OpenCity.exe \
-            --target "$GITHUB_REF_NAME" \
-            --title "Open City Windows .exe (run ${GITHUB_RUN_NUMBER})" \
-            --notes "Portable, offline Windows build of Open City Basic. Unsigned: if Windows SmartScreen warns, choose More info -> Run anyway. Game saves persist in %APPDATA%/Open City between runs."
-
+      # Manual runs also push 40 MB chunks of the .exe to the branch, so the
+      # file can be fetched through plain git in environments where Actions
+      # artifact downloads are blocked, and publish it as a Release asset.
       - name: Push exe chunks to branch for git-based delivery
         if: github.event_name == 'workflow_dispatch'
         run: |
@@ -79,3 +68,16 @@ jobs:
           git add exe-delivery
           git commit -m "chore: OpenCity.exe chunks for download (auto-generated)"
           git push origin HEAD:${GITHUB_REF_NAME}
+
+      - name: Publish GitHub Release with OpenCity.exe
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="windows-exe-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" desktop/dist/OpenCity.exe \
+            --target "$GITHUB_REF_NAME" \
+            --title "Open City Windows .exe (run ${GITHUB_RUN_NUMBER})" \
+            --notes "Portable, offline Windows build of Open City Basic. Unsigned: if Windows SmartScreen warns, choose More info -> Run anyway. Game saves persist in %APPDATA%/Open City between runs."
