@@ -34,8 +34,8 @@ const isTouch = typeof window !== 'undefined' &&
 const TIER_SPEC = {
   low: {
     dpr: 1,
-    shadowMap: 1536,
-    shadowDistance: 110,
+    shadowMap: 1024,
+    shadowDistance: 90,
     // Keep a tighter simulation/render bubble on integrated GPUs.
     activeRadius: 50,
     pedCap: 14,
@@ -46,7 +46,8 @@ const TIER_SPEC = {
     smaa: false,
     bloom: false,
     lut: false,
-    anisotropy: 2,
+    anisotropy: 4,
+    renderHeight: 720,
   },
   medium: {
     dpr: isTouch ? 1 : Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 1.75),
@@ -62,6 +63,7 @@ const TIER_SPEC = {
     bloom: true,
     lut: false,
     anisotropy: isTouch ? 4 : 8,
+    renderHeight: 900,
   },
   high: {
     dpr: isTouch ? Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 1.5) : Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 2),
@@ -77,6 +79,7 @@ const TIER_SPEC = {
     bloom: true,
     lut: true,
     anisotropy: 16,
+    renderHeight: 1080,
   },
 };
 
@@ -97,7 +100,10 @@ export function detectTier() {
       // Phones: default low unless it looks like a flagship.
       tier = /apple a1[5-9]|apple a2\d|adreno 7[3-9]|adreno 8|mali-g7[8-9]|immortalis/.test(gpu)
         ? 'medium' : 'low';
-    } else if (/(intel).*(hd|uhd|iris)|intel\(r\) graphics|llvmpipe|swiftshader|software/.test(gpu)) {
+    } else if (/llvmpipe|swiftshader|software/.test(gpu) || /intel\(r\)[^()]*\bhd\b/.test(gpu)) {
+      // Software renderers and only the oldest Intel HD families stay on low.
+      // UHD / Iris / Iris Xe handle medium fine; forcing them to low (no
+      // shadows, bloom or SMAA) made the game look flat and blurry.
       tier = 'low';
     } else if (cores >= 8 && mem >= 8 && /rtx|radeon rx|arc a|apple m[1-9]|geforce|quadro/.test(gpu)) {
       tier = 'high';

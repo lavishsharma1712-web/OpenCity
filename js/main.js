@@ -249,10 +249,10 @@ let gfx = tierSpec(gfxTier);
 const renderer = new THREE.WebGLRenderer({ antialias: gfxTier !== 'low', powerPreference: 'high-performance' });
 // Count the whole post-processing frame, rather than only its final screen pass.
 renderer.info.autoReset = false;
-const initialRenderSize=computeRenderSize({width:window.innerWidth,height:window.innerHeight,dpr:window.devicePixelRatio||1,policy:runtime.profile.graphics,settings:runtime.settings(readActiveSave())});
+const initialRenderSize=computeRenderSize({width:window.innerWidth,height:window.innerHeight,dpr:window.devicePixelRatio||1,policy:runtime.profile.graphics,settings:{...runtime.settings(readActiveSave()),renderHeight:runtime.settings(readActiveSave()).renderHeight||tierSpec(gfxTier).renderHeight}});
 renderer.setPixelRatio(1);
 renderer.setSize(initialRenderSize.width,initialRenderSize.height,false);
-renderer.shadowMap.enabled = gfxTier !== 'low';
+renderer.shadowMap.enabled = true; // low tier still gets depth from its small 1024px shadow map (tierSpec.low)
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; // film-grade color response
 renderer.toneMappingExposure = 1.05;
@@ -746,6 +746,7 @@ function applySettings() {
 }
 
 resolutionSettings=world.settings;
+if(!resolutionSettings.renderHeight)resolutionSettings.renderHeight=tierSpec(gfxTier).renderHeight; // sharp defaults per tier: 720 low / 900 medium / 1080 high
 initMenu({
   profile: runtime.profile,
   graphics:()=>resolution.snapshot(),
