@@ -26,8 +26,8 @@ Then open **http://localhost:8082**.
 - Set a different port with `PORT=9000 npm start`.
 - The server listens on `127.0.0.1` only and serves just the files listed in
   `release-files.json`.
-- After the first visit a service worker caches the page and scripts, so the
-  game keeps working offline.
+- After the first visit a service worker caches the page, scripts, 3D models
+  and the Three.js engine, so the game keeps working offline.
 
 ### Hosting it online
 

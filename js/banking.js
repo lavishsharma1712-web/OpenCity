@@ -85,7 +85,7 @@ function buildUI() {
         <span>BALANCE</span><span id="bank-bal" style="color:#4fe08a">$0</span></div>
       <div style="display:flex;gap:6px;margin-bottom:8px">
         <input id="bank-amt" type="number" min="0.01" step="0.01" placeholder="amount" aria-label="Transaction amount"
-          style="flex:1;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:8px;font:700 13px Consolas,monospace">
+          style="flex:1;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:8px;font:700 16px Consolas,monospace">
       </div>
       <div style="display:flex;gap:6px;margin-bottom:12px">
         <button data-act="dep" style="flex:1">DEPOSIT</button>
@@ -95,7 +95,7 @@ function buildUI() {
       <div style="font:800 10px Consolas,monospace;letter-spacing:.2em;color:#8ea6bb;margin-bottom:6px">TRANSFER TO ACCOUNT</div>
       <div style="display:flex;gap:6px;margin-bottom:12px">
         <input id="bank-to" type="text" placeholder="account number" aria-label="Recipient account number"
-          style="flex:2;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:8px;font:700 12px Consolas,monospace">
+          style="flex:2;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:8px;font:700 16px Consolas,monospace">
         <button data-act="xfer" style="flex:1">SEND</button>
       </div>
       <section aria-label="Local game loans" style="margin-bottom:12px">
@@ -201,10 +201,10 @@ function renderLinkRow() {
     ui.link.innerHTML =
       `<div style="font:800 10px Consolas,monospace;letter-spacing:.2em;color:#8ea6bb;margin-bottom:6px">LINK AN ONLINE ACCOUNT</div>` +
       `<div style="display:flex;gap:6px;margin-bottom:6px">` +
-      `<input id="bank-handle" placeholder="handle" style="flex:2;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:7px;font:700 11px Consolas,monospace">` +
+      `<input id="bank-handle" placeholder="handle" style="flex:2;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:7px;font:700 16px Consolas,monospace">` +
       `<button data-act="reg" style="flex:1">CREATE</button></div>` +
       `<div style="display:flex;gap:6px">` +
-      `<input id="bank-token" placeholder="token (to log in)" style="flex:2;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:7px;font:700 11px Consolas,monospace">` +
+      `<input id="bank-token" placeholder="token (to log in)" style="flex:2;background:#0b1926;color:#eef4fb;border:1px solid #345064;padding:7px;font:700 16px Consolas,monospace">` +
       `<button data-act="lin" style="flex:1">LOG IN</button></div>`;
   }
   const handleLabel = ui.link.querySelector('#linked-handle');

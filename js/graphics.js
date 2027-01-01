@@ -50,7 +50,7 @@ const TIER_SPEC = {
   },
   medium: {
     dpr: isTouch ? 1 : Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 1.75),
-    shadowMap: 2048,
+    shadowMap: isTouch ? 1024 : 2048,
     shadowDistance: isTouch ? 150 : 200,
     activeRadius: 50,
     pedCap: 34,
@@ -64,9 +64,9 @@ const TIER_SPEC = {
     anisotropy: isTouch ? 4 : 8,
   },
   high: {
-    dpr: Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 2),
-    shadowMap: 3072,
-    shadowDistance: 300,
+    dpr: isTouch ? Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 1.5) : Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 2),
+    shadowMap: isTouch ? 2048 : 3072,
+    shadowDistance: isTouch ? 200 : 300,
     activeRadius: 65,
     pedCap: 64,
     trafficCap: 24,

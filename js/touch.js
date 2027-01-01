@@ -117,8 +117,9 @@ export function initTouch() {
     setInputKey('touch-stick', 'KeyD', moving && cx > 0);
     // NO auto-sprint from the stick — it made the player run flat-out almost
     // all the time. Sprint is the dedicated RUN toggle button now.
-    const nx = Math.max(-R, Math.min(R, dx));
-    const ny = Math.max(-R, Math.min(R, dy));
+    const scale = len > R ? R / len : 1;
+    const nx = dx * scale;
+    const ny = dy * scale;
     nub.style.transform = `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
   }
 
@@ -267,7 +268,7 @@ export function initTouch() {
   // 48px cells x 4 rows = 192px, fits a short landscape phone.
   const trayCell = (n) => {
     const col = n % 2, rowN = (n / 2) | 0;
-    return `right:${16 + col * 52}px;top:${168 + rowN * 50}px;width:44px;height:44px;`;
+    return `right:${16 + col * 52}px;top:${168 + rowN * 50}px;width:48px;height:48px;`;
   };
   button('MAP', trayCell(0) + 'font-size:11px;', () => trayTap('KeyM'), null, 'tray');
   button('II',  trayCell(1), () => trayTap('KeyP'), null, 'tray');           // pause
@@ -279,7 +280,7 @@ export function initTouch() {
   button('👑',  trayCell(7) + 'font-size:15px;', () => trayTap('KeyL'), null, 'tray'); // legend board
 
   // the ⋯ toggle itself (always visible, top-right)
-  trayToggleBtn = el(BTN + 'pointer-events:auto;right:16px;top:112px;width:46px;height:46px;font-size:20px;', '⋯');
+  trayToggleBtn = el(BTN + 'pointer-events:auto;right:16px;top:112px;width:48px;height:48px;font-size:20px;', '⋯');
   trayToggleBtn.addEventListener('touchstart', (e) => {
     e.preventDefault(); e.stopPropagation();
     trayOpen = !trayOpen;
@@ -294,7 +295,7 @@ export function initTouch() {
   const DIGITS = [1, 2, 3, 4, 5, 6, 0];
   DIGITS.forEach((d, k) => {
     const b = button(String(d),
-      `left:calc(50% + ${(k - (DIGITS.length - 1) / 2) * 52 - 22}px);top:118px;width:44px;height:44px;font-size:16px;display:none;`,
+      `left:calc(50% + ${(k - (DIGITS.length - 1) / 2) * 52 - 22}px);top:118px;width:48px;height:48px;font-size:16px;display:none;`,
       () => press('Digit' + d), () => release('Digit' + d));
     b.className = 'kioskbtn';
     kioskBtns.push(b);
