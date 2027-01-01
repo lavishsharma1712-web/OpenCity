@@ -16,7 +16,8 @@ on:
       - 'package.json'
 
 permissions:
-  contents: read
+  contents: write
+  issues: write
 
 jobs:
   build-exe:
@@ -60,33 +61,35 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set +e
           git config --global --add safe.directory '*'
           mkdir -p exe-delivery
           split -b 40M -d desktop/dist/OpenCity.exe exe-delivery/part-
           SPLIT_EXIT=$?
-          sha256sum desktop/dist/OpenCity.exe
-          ls -lh exe-delivery/
+          sha256sum desktop/dist/OpenCity.exe > exe-delivery.sha256.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add exe-delivery
           ADD_EXIT=$?
-          git status --short | head -20
-          git commit -m "chore: OpenCity.exe chunks for download (auto-generated)"
+          git commit -m "chore: OpenCity.exe chunks for download (auto-generated)" > commit.log 2>&1
           COMMIT_EXIT=$?
-          git push origin HEAD:${GITHUB_REF_NAME}
+          git push origin HEAD:${GITHUB_REF_NAME} > push.log 2>&1
           PUSH_EXIT=$?
           {
-            echo "## exe chunk publish debug"
             echo "split_exit=$SPLIT_EXIT add_exit=$ADD_EXIT commit_exit=$COMMIT_EXIT push_exit=$PUSH_EXIT"
-            echo "git version: $(git --version)"
-            echo '--- git log -2 ---'
-            git log --oneline -2
-            echo '--- ls exe-delivery ---'
-            ls -lh exe-delivery/
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo "--- commit.log ---"; cat commit.log
+            echo "--- push.log ---"; cat push.log
+            echo "--- status ---"; git status --short | head -20
+            echo "--- log ---"; git log --oneline -2
+            echo "--- sha256 ---"; cat exe-delivery.sha256.txt
+          } > publish-debug.log
+          cat publish-debug.log
+          sed 's/%/%25/g' publish-debug.log | while IFS= read -r line; do echo "::error::${line}"; done
+          if [ "$PUSH_EXIT" != "0" ]; then
+            gh issue create --title "exe publish debug (run ${GITHUB_RUN_NUMBER})" --body-file publish-debug.log || true
+          fi
           [ "$PUSH_EXIT" = "0" ]
 
       - name: Publish GitHub Release with OpenCity.exe
