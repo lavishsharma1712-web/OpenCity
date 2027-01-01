@@ -1,0 +1,18 @@
+{
+  "name": "open-city-desktop-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for the Open City Windows .exe (Electron wrapper around the web build).",
+  "scripts": {
+    "prepare": "node prepare.mjs",
+    "build:exe": "node prepare.mjs && npm --prefix app install && npm --prefix app exec electron-builder --win portable"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  }
+}

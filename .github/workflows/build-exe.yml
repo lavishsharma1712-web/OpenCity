@@ -1,0 +1,54 @@
+name: Build Windows .exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/build-exe.yml'
+      - 'index.html'
+      - 'js/**'
+      - 'assets/**'
+      - 'release-files.json'
+      - 'package.json'
+
+permissions:
+  contents: read
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install desktop build tools (three, electron, electron-builder)
+        working-directory: desktop
+        run: npm install
+
+      - name: Prepare offline app copy (vendored Three.js)
+        run: node desktop/prepare.mjs
+
+      - name: Install app dependencies
+        working-directory: desktop/app
+        run: npm install
+
+      - name: Build portable OpenCity.exe
+        working-directory: desktop/app
+        run: npx electron-builder --win portable
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenCity-Windows-exe
+          path: desktop/dist/OpenCity.exe
+          if-no-files-found: error
