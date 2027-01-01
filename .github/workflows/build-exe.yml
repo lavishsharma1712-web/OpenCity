@@ -58,16 +58,36 @@ jobs:
       # artifact downloads are blocked, and publish it as a Release asset.
       - name: Push exe chunks to branch for git-based delivery
         if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set +e
+          git config --global --add safe.directory '*'
           mkdir -p exe-delivery
           split -b 40M -d desktop/dist/OpenCity.exe exe-delivery/part-
+          SPLIT_EXIT=$?
           sha256sum desktop/dist/OpenCity.exe
           ls -lh exe-delivery/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add exe-delivery
+          ADD_EXIT=$?
+          git status --short | head -20
           git commit -m "chore: OpenCity.exe chunks for download (auto-generated)"
+          COMMIT_EXIT=$?
           git push origin HEAD:${GITHUB_REF_NAME}
+          PUSH_EXIT=$?
+          {
+            echo "## exe chunk publish debug"
+            echo "split_exit=$SPLIT_EXIT add_exit=$ADD_EXIT commit_exit=$COMMIT_EXIT push_exit=$PUSH_EXIT"
+            echo "git version: $(git --version)"
+            echo '--- git log -2 ---'
+            git log --oneline -2
+            echo '--- ls exe-delivery ---'
+            ls -lh exe-delivery/
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$PUSH_EXIT" = "0" ]
 
       - name: Publish GitHub Release with OpenCity.exe
         if: github.event_name == 'workflow_dispatch'
