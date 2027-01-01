@@ -44,9 +44,9 @@ jobs:
         working-directory: desktop/app
         run: npm install
 
-      - name: Build portable OpenCity.exe
+      - name: Build OpenCity.exe installer
         working-directory: desktop/app
-        run: npx electron-builder --win portable
+        run: npx electron-builder --win nsis
 
       - uses: actions/upload-artifact@v4
         with:
@@ -103,4 +103,4 @@ jobs:
           gh release create "$TAG" desktop/dist/OpenCity.exe \
             --target "$GITHUB_REF_NAME" \
             --title "Open City Windows .exe (run ${GITHUB_RUN_NUMBER})" \
-            --notes "Portable, offline Windows build of Open City Basic. Unsigned: if Windows SmartScreen warns, choose More info -> Run anyway. Game saves persist in %APPDATA%/Open City between runs."
+            --notes "Offline Windows installer build of Open City Basic (per-user install, no admin needed). Unsigned: if Windows SmartScreen warns, choose More info -> Run anyway. Game saves persist in %APPDATA%/Open City between runs."

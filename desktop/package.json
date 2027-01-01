@@ -6,7 +6,7 @@
   "description": "Build tools for the Open City Windows .exe (Electron wrapper around the web build).",
   "scripts": {
     "prepare": "node prepare.mjs",
-    "build:exe": "node prepare.mjs && npm --prefix app install && npm --prefix app exec electron-builder --win portable"
+    "build:exe": "node prepare.mjs && npm --prefix app install && npm --prefix app exec electron-builder --win nsis"
   },
   "dependencies": {
     "three": "^0.170.0"

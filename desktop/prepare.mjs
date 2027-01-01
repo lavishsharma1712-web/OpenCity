@@ -71,8 +71,8 @@ writeFileSync(path.join(appDir, 'package.json'), JSON.stringify({
     asar: false,
     directories: { output: '../dist' },
     files: ['index.html', 'privacy.html', 'sw.js', 'manifest.json', 'icon*.png', 'icon.svg', 'release-files.json', 'js/**', 'assets/**', 'vendor/**', 'electron-main.cjs'],
-    win: { target: ['portable'], artifactName: 'OpenCity.exe', signExecutable: false, signAndEditExecutable: false },
-    portable: { artifactName: 'OpenCity.exe' },
+    win: { target: ['nsis'], artifactName: 'OpenCity.exe', signExecutable: false, signAndEditExecutable: false },
+    nsis: { artifactName: 'OpenCity.exe', perMachine: false, oneClick: true },
   },
 }, null, 2));
 console.log(`Prepared ${appDir} (${release.files.length} release files + vendored three@0.170.0)`);
