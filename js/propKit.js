@@ -31,7 +31,7 @@ export function signTexture(text, { fg = '#ffffff', bg = '#14212b', accent = '#5
   g.fillText(text, c.width / 2, c.height / 2 + 4);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   signCache.set(key, tex);
   return tex;
 }

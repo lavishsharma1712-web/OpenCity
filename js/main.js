@@ -255,7 +255,7 @@ renderer.setSize(initialRenderSize.width,initialRenderSize.height,false);
 renderer.shadowMap.enabled = true; // low tier still gets depth from its small 1024px shadow map (tierSpec.low)
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; // film-grade color response
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.12;
 renderer.domElement.id = 'game';
 document.body.prepend(renderer.domElement);
 

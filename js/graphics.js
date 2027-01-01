@@ -51,7 +51,7 @@ const TIER_SPEC = {
   },
   medium: {
     dpr: isTouch ? 1 : Math.min((typeof devicePixelRatio === 'number' ? devicePixelRatio : 1), 1.75),
-    shadowMap: isTouch ? 1024 : 2048,
+    shadowMap: isTouch ? 1024 : 3072,
     shadowDistance: isTouch ? 150 : 200,
     activeRadius: 50,
     pedCap: 34,
@@ -387,6 +387,12 @@ export function createPostChain(renderer, scene, camera, tier, opts = {}) {
   const initialSize=renderer.getSize(new THREE.Vector2());
   const w=initialSize.x, h=initialSize.y;
   const composer = new EffectComposer(renderer);
+  // Multisampled composer targets (WebGL2): far cleaner edges on buildings
+  // and vehicles than SMAA alone. Low tier stays unMSAA'd for fill-rate.
+  if (renderer.capabilities.isWebGL2 && tier !== 'low') {
+    composer.renderTarget1.samples = 4;
+    composer.renderTarget2.samples = 4;
+  }
   composer.setPixelRatio(renderer.getPixelRatio());
   composer.addPass(new RenderPass(scene, camera));
 

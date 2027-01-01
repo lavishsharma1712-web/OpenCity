@@ -62,7 +62,7 @@ export function createAuthoredWorld({scene,city,assets=[],loadAsset,protectedSit
   const lots=AUTHORED_WORLD_LOTS.map(([bi,bj])=>({x0:blockStart(bi),x1:blockStart(bi)+BLOCK,z0:blockStart(bj),z1:blockStart(bj)+BLOCK}));
   let asphaltMaterial=null,disposed=false;
   if(roads.length) {
-    const maps=asphaltPBR({size:256,anisotropy:8});
+    const maps=asphaltPBR({size:512,anisotropy:16});
     for(const texture of Object.values(maps))texture.repeat.set(3,3);
     asphaltMaterial=new THREE.MeshStandardMaterial({...maps,roughness:1,metalness:0,envMapIntensity:.35});
     asphaltMaterial.name='Authored_Asphalt_PBR';asphaltMaterial.normalScale.set(.8,.8);

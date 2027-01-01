@@ -6,7 +6,7 @@ import { concretePBR } from './textures.js';
 // the module import stays side-effect free until a district is constructed).
 let _concrete = null;
 function concreteSet() {
-  if (!_concrete) _concrete = concretePBR({ size: 256, anisotropy: 8 });
+  if (!_concrete) _concrete = concretePBR({ size: 512, anisotropy: 16 });
   return _concrete;
 }
 
@@ -30,7 +30,7 @@ function canvasTexture(width, height, draw) {
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.anisotropy = 4;
+  texture.anisotropy = 8;
   return texture;
 }
 

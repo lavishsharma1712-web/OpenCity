@@ -19,12 +19,16 @@ function geometryDimension(value, fallback = 1) {
 
 // Building facades: a wall map + an emissive map (lit windows only, used at night).
 function windowTextures(base) {
+  // Drawn at 2x (512x1024) with contexts scaled down: all window/sill/grime
+  // coordinates below stay in 256x512 space, but facades get 4x the pixels.
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 512;
+  c.width = 512; c.height = 1024;
   const g = c.getContext('2d');
+  g.scale(2, 2);
   const e = document.createElement('canvas');
-  e.width = 256; e.height = 512;
+  e.width = 512; e.height = 1024;
   const ge = e.getContext('2d');
+  ge.scale(2, 2);
 
   g.fillStyle = base;
   g.fillRect(0, 0, 256, 512);
@@ -95,8 +99,9 @@ function billboardTexture() {
   const words = ['VICE 24H', 'CLUCKIN', 'OPEN CITY', 'SPRUNK', 'LIQUOR', 'MOTEL', 'CASINO', 'BURGER'];
   const colors = ['#ff3d6e', '#3dd2ff', '#ffd23d', '#7dff5a', '#ff7a3d', '#c95aff'];
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 96;
+  c.width = 512; c.height = 192;
   const g = c.getContext('2d');
+  g.scale(2, 2); // draw in 256x96 space at 2x resolution
   g.fillStyle = '#0a0a10';
   g.fillRect(0, 0, 256, 96);
   const col = colors[(Math.random() * colors.length) | 0];
@@ -115,8 +120,9 @@ function billboardTexture() {
 
 function helipadTexture() {
   const c = document.createElement('canvas');
-  c.width = 128; c.height = 128;
+  c.width = 256; c.height = 256;
   const g = c.getContext('2d');
+  g.scale(2, 2); // draw in 128x128 space at 2x resolution
   g.fillStyle = '#2a2c30';
   g.fillRect(0, 0, 128, 128);
   g.strokeStyle = '#e8c84a';
@@ -171,7 +177,7 @@ export function buildCity(scene, { authoredLots = [] } = {}) {
   // reflections) during and after rain. The normal map means real asphalt grain
   // now catches the low sun and the wet-road reflections.
   const roadMats = [];
-  const asphalt = asphaltPBR({ size: 256, anisotropy: 8 });
+  const asphalt = asphaltPBR({ size: 512, anisotropy: 16 });
   const repY = CITY / ROAD;
   for (const t of [asphalt.map, asphalt.normalMap, asphalt.roughnessMap]) {
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
